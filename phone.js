@@ -17,6 +17,24 @@ const REPLIES = {
   andr:{t:[["Привет! Чем могу помочь?","Спрашивай, если что по технике."],["О, {n}! Что нового?","Давай, сейчас отвечу."],["Ха, ну ты даёшь.","Заходи вечером в Чак-Чак, обсудим."]],
     kw:[["техник|комп|сайт|сеть|сети","Скинь, посмотрю. По технике вывезу."],["демо|экзамен","Разберём по шагам, не парься."],["чак|пекарн","Чак-Чак — это святое."]]}
 };
+// базовые фразы: привет, пока, как дела, как здоровье и др. (на них отвечают все, у каждого — свой голос)
+const INTENTS = [["greet","прив|здаров|хай|добрый|доброе|\\bку\\b"],["bye","пока|до свид|споки|бывай|до завтра|удачи"],["how","как дела|как ты|как жизнь|что нового|как сам"],
+  ["health","здоровь|самочувств|болеешь|болен|заболел|температур|простуд"],["thanks","спасибо|благодар"],["sorry","прости|извин|виноват"],["doing","чем занят|что делаешь|чем занимаешься"],
+  ["where","где ты|ты где"],["invite","пойд[её]м|пошли|погуляем|встретимся|сходим"],["help","помоги|помощ|выручи"],["joke","шутк|анекдот|смешн"],["love","скучаю|люблю|нравишься"],
+  ["weather","погод|холодно|снег|мороз"],["food","голод|поесть|еда|обед|чай|кофе|булоч"],["study","пара|урок|домашк|экзамен|демо|курсач"]];
+const intentOf = low => { for (const [k, re] of INTENTS) if (new RegExp(re).test(low)) return k; return null; };
+const SAY = {
+  yar:{greet:"Привет. Рад, что написал{|а}.",bye:"Пока. Заходи в буфет.",how:"Нормально. Сегодня булочки вкусные.",health:"Хорошо, только чуть простыл. Лимонная вода помогает.",thanks:"Не за что.",sorry:"Да ничего, всё нормально.",doing:"Стою в очереди в буфет.",where:"В буфете, где ещё.",invite:"Можно. Только давай недолго.",help:"Постараюсь помочь.",joke:"Я не умею шутить, но Андрей знает пару.",love:"Эм… спасибо. Мне приятно.",weather:"Холодно. Хорошо, что есть горячий чай.",food:"Булочку или батончик? Я за обе.",study:"Давай разберём вместе."},
+  kira:{greet:"Привет.",bye:"Пока. Не забудь про ведомость.",how:"Нормально. Сверяю списки.",health:"Всё в порядке, спасибо, что спросил{|а}.",thanks:"Пожалуйста.",sorry:"Ничего страшного.",doing:"Заполняю ведомость.",where:"В аудитории 112.",invite:"Давай в другой раз, мне надо закончить.",help:"Что нужно? Скажи конкретно.",joke:"Это было неожиданно смешно.",love:"Ой. Я не знаю, что ответить.",weather:"Холодно, но на улице красиво.",food:"Чай в термосе у меня всегда с собой.",study:"Расписание закреплено в чате."},
+  ilya:{greet:"Привет-привет! Депутат на связи!",bye:"Пока! Если что — я рядом.",how:"Отлично! Опять что-то улаживаю.",health:"Здоров как бык. А ты не болеешь?",thanks:"Обращайся, это моя работа!",sorry:"Да забей, с кем не бывает.",doing:"Полирую Оптимуса и улаживаю вопросы.",where:"Везде и нигде. Но чаще у кабинета.",invite:"Конечно! Я за любую движуху.",help:"Сейчас всё решим, рассказывай.",joke:"Почему сисадмин не ходит в лес? Там нет вайфая.",love:"Ха, мило. Я тоже тебя ценю.",weather:"Мороз! Самое время за чаем.",food:"Я бы сейчас съел весь буфет.",study:"Демо-экзамен — ерунда. Главное не паниковать."},
+  lesha:{greet:"Привет.",bye:"Пока.",how:"Нормально. Ты как?",health:"Нормально. Не болею.",thanks:"Не за что.",sorry:"Ладно, забыли.",doing:"Сижу, слушаю музыку.",where:"Недалеко.",invite:"Можно. Во сколько?",help:"Что случилось?",joke:"Ха. Ну, нормально.",love:"Не знаю, что на это сказать.",weather:"Холодно. Ничего нового.",food:"Чай был бы кстати.",study:"Разберёмся."},
+  andr:{greet:"Привет! Что нового?",bye:"Давай, до связи!",how:"Всё огонь. Чиню чужие компы.",health:"Живой, здоровый. Кофе помогает.",thanks:"Да ладно, не за что.",sorry:"Забей, не парься.",doing:"Ковыряюсь в железе.",where:"В компьютерном классе, где ещё.",invite:"Я за! Чак-Чак?",help:"Скинь подробности, посмотрю.",joke:"— Как дела? — Не работает, перезагрузи. Классика.",love:"Ха, спасибо. Приятно.",weather:"Холод — отличный повод посидеть в тёплой пекарне.",food:"Чак-Чак — это святое.",study:"По технике вывезу, не волнуйся."}
+};
+Object.keys(SAY).forEach(k => REPLIES[k].i = SAY[k]);
+Object.assign(RAND.mom,{i:{greet:"Привет, {родной|родная}!",bye:"Целую. Береги себя.",how:"У меня всё хорошо. Главное — как ты.",health:"Не болей, одевайся тепло.",thanks:"Всегда пожалуйста.",sorry:"Ну что ты, всё хорошо.",doing:"Готовлю ужин, думаю о тебе.",where:"Дома, жду тебя.",invite:"Приезжай на выходные, испеку пирог.",help:"Конечно, говори, что нужно.",love:"И я тебя очень люблю.",weather:"Шапку надень!",food:"Купи нормальной еды, не только булки.",study:"Ты у меня умница, всё получится."}});
+Object.assign(RAND.dad,{i:{greet:"Привет.",bye:"Давай. Звони.",how:"Нормально, работаю. Как ты там?",health:"Всё в порядке. Ты не болеешь?",thanks:"Не за что.",sorry:"Ничего, бывает.",doing:"На работе, потом домой.",where:"На работе.",invite:"В выходные можем съездить на рыбалку.",help:"Скажи, чем помочь.",love:"Я тоже, {сын|дочка}.",weather:"Холодно, одевайся.",food:"Не забывай нормально питаться.",study:"Главное — не запускай."}});
+Object.assign(RAND.gran,{i:{greet:"Здравствуй, {мой хороший|моя хорошая}!",bye:"Целую, звони бабушке.",how:"Всё хорошо, только давление. Ты как?",health:"Давление скачет, но держусь. Ты шапку носишь?",thanks:"Да что ты, милый.",sorry:"Ничего, ничего.",doing:"Вяжу носки, смотрю сериал.",where:"Дома, у окна.",invite:"Приезжай, пирожки испеку.",help:"Чем смогу, помогу.",love:"И я тебя люблю, {внучек|внучка}.",weather:"Мороз крепкий, шарф надень!",food:"Вот пирожков бы тебе.",study:"Учись, {внучек|внучка}, пригодится."}});
+Object.assign(RAND.tema,{i:{greet:"О, привет! Давно не писал{|а}!",bye:"Давай, до связи!",how:"Норм. Скучно без тебя на парах.",health:"Жив-здоров, а ты?",thanks:"Да без проблем.",sorry:"Забей, мы же друзья.",doing:"Сижу на паре, ничего не слушаю.",where:"В старом колледже, где ещё.",invite:"Приезжай на выходные, посидим!",help:"Расскажи, что случилось.",joke:"Анекдот про сисадмина: всё работает, пока не трогаешь.",love:"Ха, я тоже скучаю.",weather:"Холодрыга, как у вас?",food:"Сходим в столовую? Хотя ты уже далеко.",study:"Курсач сдал{|а}? Я пока нет."}});
 const GROUP = {kira:["Напоминаю: ведомость закрывается в 9:00.","Хорошо."], ilya:["Согласен!","Это надо обсудить на перемене."], andr:["+","Да, я за."], yar:["ага","Поддерживаю."], lesha:["ок","Ага."]};
 const KVPOSTS = [["ilya","Новый Оптимус в коллекции. Берегите нервы.",12],["andr","Кто сегодня в Чак-Чак?",7],["kira","Напоминание: ведомость закрывается в 9:00.",25],["yar","Лимонная вода закончилась. Печаль.",5]];
 const MOM = {q:"Как первый день на новом месте? Ты поел{|а}?", opts:["Всё хорошо, мам.","Непросто, но справляюсь.","Расскажу вечером."],
@@ -30,7 +48,7 @@ const RAND = {
   tema:{n:"Тёма · старый колледж", col:"#6bb38a", seed:"Ну как там на новом месте? Расскажи, какая группа.", t:["Ха, держись там.","Рассказывай подробности!","Скучаю по нашим парам, если честно."], kw:[["групп|одногруппник","Расскажи, какие они там."],["привет|как дела","Нормально. У нас без тебя скучно."]]},
   shop:{n:"Доставка", col:"#8a8fa8", seed:"Ваш заказ №4172 будет доставлен сегодня до 18:00.", t:["Это автоматический чат, ответ не требуется."], kw:[]}
 };
-const replyRand = (k, text) => { const R = RAND[k], low = text.toLowerCase(); for (const [re, ans] of R.kw) if (new RegExp(re).test(low)) return ans; return pick(R.t); };
+const replyRand = (k, text) => { const R = RAND[k], low = text.toLowerCase(); const it = intentOf(low); if (it && R.i && R.i[it]) return R.i[it]; for (const [re, ans] of R.kw) if (new RegExp(re).test(low)) return ans; return pick(R.t); };
 // ---------- служебное ----------
 const PH = () => {
   if (!S.ph) S.ph = {joined:false, t:0, chats:{}, unread:{}, likes:{}, status:"Новый год — новый колледж", sk:{ann:false, mom:[], step:0}};
@@ -48,6 +66,7 @@ let phApp = null, phChat = null, phTyping = null, phShownFor = null;
 
 function phTop(title, extra){ return `<div class="top"><button data-act="back">‹</button>${extra || ""}<b>${title}</b></div>`; }
 function render(){
+  if (typeof FN !== "undefined" && phApp !== "fn") FN.leave();
   const p = PH(); let h;
   if (!phApp){
     const ub = Object.values(p.unread).reduce((a, b) => a + b, 0);
@@ -55,12 +74,13 @@ function render(){
       <button class="ico" data-act="app" data-a="tg">${LOGO}<span>Телега</span>${ub ? `<i class="bd">${ub}</i>` : ""}</button>
       <button class="ico" data-act="app" data-a="sk"><div class="ic sk">С</div><span>Скам</span></button>
       <button class="ico" data-act="app" data-a="kv"><div class="ic kv">КВ</div><span>КВ</span></button>
-      <div class="ico dis"><div class="ic g">◉</div><span>Камера</span></div>
+      <button class="ico" data-act="app" data-a="fn"><div class="ic fn">5</div><span>5 ночей</span></button>
       <button class="ico" data-act="app" data-a="mus"><div class="ic mu">♫</div><span>Музыка</span></button>
       <div class="ico dis"><div class="ic g">✎</div><span>Заметки</span></div></div></div>`;
-  } else h = phApp === "tg" ? (phChat ? tgChat(phChat) : tgList()) : phApp === "sk" ? skam() : phApp === "mus" ? musicApp() : kv();
+  } else h = phApp === "tg" ? (phChat ? tgChat(phChat) : tgList()) : phApp === "sk" ? skam() : phApp === "mus" ? musicApp() : phApp === "fn" ? FN.screen() : kv();
   $("#phone").innerHTML = `<div class="ph"><div class="sb"><span>${clock()}</span><span>LTE ▮▮▮▯</span></div><div class="scr">${h}</div><div class="navb"><button data-act="home" aria-label="Домой"></button></div></div><button class="xph" data-act="close">Убрать телефон ✕</button>`;
   if (phApp === "tg" && phChat && phChat !== "invite" && phChat !== "sched") renderMsgs();
+  if (phApp === "fn") FN.mount();
 }
 // ---------- Телега ----------
 const chatList = () => { const o = []; if (PH().joined){ o.push("group"); ["yar","kira","ilya","lesha","andr"].forEach(k => { if (S.f["m_" + k]) o.push(k); }); } return o.concat(Object.keys(RAND)); };   // одногруппники и группа — только после вступления
@@ -74,7 +94,7 @@ function tgList(){
 }
 const statText = c => phTyping && phTyping.chat === c ? (c === "group" ? nm(phTyping.who) + " печатает…" : "печатает…") : (c === "group" ? "25 участников" : "в сети");
 function tgChat(c){
-  if (c === "invite") return `<div class="tg">${phTop("Телега")}<div class="invite">${LOGO}<h3>СА-423/1 Сисадмины</h3><p>25 участников</p><p class="sm">Вас пригласила ${nm("kira")} (староста)</p><button class="go" data-act="join">Вступить в группу</button></div></div>`;
+  if (c === "invite") return `<div class="tg">${phTop("Телега")}<div class="invite">${LOGO}<h3>СА-423/1 Сисадмины</h3><p>25 участников</p><p class="sm">Вас пригласила ${nm("kira")} (староста)</p><button class="jbtn" data-act="join">Вступить в группу</button></div></div>`;
   if (c === "sched") return `<div class="tg">${phTop("Расписание")}<div class="sched">${SCHEDULE.map(r => `<b>${r[0]}</b> — ${r.slice(1).join("; ")}`).join("<br>")}</div></div>`;
   return `<div class="tg">${phTop("", av(c) + `<div class="rt"><b>${chatName(c)}</b><small id="stat">${statText(c)}</small></div>`)}${c === "group" ? `<button class="pin" data-act="sched">Закреплено: расписание на неделю</button>` : ""}<div id="msgs"></div><div class="inp"><input id="phin" maxlength="140" placeholder="Сообщение" autocomplete="off"><button data-act="send">➤</button></div></div>`;
 }
@@ -96,7 +116,7 @@ function botReply(chat, who, text){
   setTimeout(() => { phTyping = null; push(chat, who, text); setStat(); }, 1300 + Math.random() * 1200);
 }
 function replyFor(k, text){
-  const R = REPLIES[k], v = S.aff[k], low = text.toLowerCase();
+  const R = REPLIES[k], v = S.aff[k], low = text.toLowerCase(); const it = intentOf(low); if (it && R.i && R.i[it]) return R.i[it];
   for (const [re, ans] of R.kw) if (new RegExp(re).test(low)) return ans;
   return pick(R.t[v < 1 ? 0 : v < 3 ? 1 : 2]);
 }
@@ -142,6 +162,7 @@ function openPhone(mode){
   render();
 }
 function closePhone(){
+  if (typeof FN !== "undefined") FN.leave();
   if (cur && cur.phone === "join") joinGroup();
   phoneOpen = false; $("#phone").classList.add("hide"); phApp = null; phChat = null; phTyping = null;
   if (cur && cur.phone && !cur.ch && !cur.end && !typing){ lockUntil = 0; next(); }
