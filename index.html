@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Политех</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Philosopher:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+</head>
+<body>
+<div id="game">
+  <div id="bg"></div><div id="bg2"></div><div id="vig"></div>
+  <div id="stage"></div>
+  <div id="choices"></div>
+  <div id="dlg" class="hide"><img id="port" class="hide" alt=""><div id="who"></div><div id="txt"></div><div id="arrow">▼</div></div>
+  <div id="bar" class="hide">
+    <button id="bTog" aria-label="Меню">☰</button><div id="bItems" class="hide"><button id="bPh">Телефон</button><button id="bUI">Скрыть</button><button id="bLog">Лог</button><button id="bSave">Сохранить</button><button id="bLoad">Загрузить</button><button id="bSet">Настройки</button></div>
+  </div>
+  <div id="logp" class="hide"></div>
+  <div id="phone" class="hide"></div>
+  <div id="set" class="hide"><h2>Настройки</h2>
+    <div class="row"><span>Пропуск диалога по Ctrl (зажать)</span><button class="chip" id="oSkip">Выкл</button></div>
+    <div class="row"><span>Скорость текста</span><button class="chip" id="oSpd">Медленно</button></div>
+    <div class="row"><span>Музыка</span><button class="chip" id="oMus">Вкл</button></div>
+    <div class="row"><span>Громкость музыки</span><input type="range" id="oVol" min="0" max="100" step="5"></div>
+    <div class="row"><span>Трек</span><button class="chip" id="oTrk">Авто</button></div>
+    <p class="hint">Скрыть интерфейс: кнопка «Скрыть», клавиша H или правая кнопка мыши.</p>
+    <div class="row2"><button class="btn" id="sBack">Назад</button><button class="btn" id="sMenu">Выйти в главное меню</button></div></div>
+  <div id="endc" class="hide"><div class="e1">Глава I</div><h2>Первый день</h2><div class="line"></div><div class="e3">Продолжение следует<span>…</span></div><div class="e4">нажмите, чтобы вернуться в меню</div></div>
+  <div id="gal" class="hide"></div><div id="pv" class="hide"></div>
+  <div id="title"><div id="tbg"></div>
+    <h1>Политех</h1>
+    <p>Визуальная новелла · глава 1</p>
+    <input id="name" maxlength="16" placeholder="Имя героя" aria-label="Имя героя">
+    <div id="gender"><button class="chip on" data-g="m">Он</button><button class="chip" data-g="f">Она</button></div>
+    <button class="btn" id="bNew">Новая игра</button>
+    <button class="btn" id="bCont">Продолжить</button>
+    <div class="trow"><button class="btn small" id="bGal">Иллюстрации</button><button class="btn small" id="bSetT">Настройки</button></div>
+  </div>
+</div>
+<script src="story.js?v=9"></script>
+<script src="game.js?v=9"></script>
+<script src="music.js?v=9"></script>
+<script src="phone.js?v=9"></script>
+</body>
+</html>
